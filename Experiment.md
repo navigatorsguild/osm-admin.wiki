@@ -10,7 +10,7 @@ See pgAdmin [installation instructions](https://www.pgadmin.org/download/). pgAd
 
 ## Clone osm-admin repository
 ```bash
-$ https://github.com/navigatorsguild/osm-admin.git
+$ git clone https://github.com/navigatorsguild/osm-admin.git
 $ cd osm-admin
 ```
 
