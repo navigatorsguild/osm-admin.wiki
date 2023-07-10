@@ -8,6 +8,12 @@ See  docker [installation instructions](https://docs.docker.com/get-docker/)
 ## Install pgAdmin
 See pgAdmin [installation instructions](https://www.pgadmin.org/download/). pgAdmin will be handy in examining the results of imports. 
 
+## Clone osm-admin repository
+```bash
+$ https://github.com/navigatorsguild/osm-admin.git
+$ cd osm-admin
+```
+
 ## Download extracts
 Download regional extracts from http://download.geofabrik.de/index.html. It is also possible to download [planet.osm](https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf) directly or by [torrent](https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf.torrent) and prepare extracts alone. This is a very large file. 
 
