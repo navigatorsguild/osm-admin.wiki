@@ -10,15 +10,15 @@ See pgAdmin [installation instructions](https://www.pgadmin.org/download/). pgAd
 
 ## Clone osm-admin repository
 ```bash
-$ git clone https://github.com/navigatorsguild/osm-admin.git
-$ cd osm-admin
+git clone https://github.com/navigatorsguild/osm-admin.git
+cd osm-admin
 ```
 
 ## Download extracts
 Download regional extracts from http://download.geofabrik.de/index.html. It is also possible to download [planet.osm](https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf) directly or by [torrent](https://planet.openstreetmap.org/pbf/planet-latest.osm.pbf.torrent) and prepare extracts alone. This is a very large file. 
 
 ```bash
-$ curl http://download.geofabrik.de/europe/malta-latest.osm.pbf -o malta-latest.osm.pbf
+curl http://download.geofabrik.de/europe/malta-latest.osm.pbf -o malta-latest.osm.pbf
 ```
 
 ## Run PostgreSQL database
@@ -26,19 +26,19 @@ It is possible to use a vanilla PostgreSQL for experimentation, however this rep
 
 First we build the database
 ```bash
-$ docker build db -t osm-test-db
+docker build db -t osm-test-db
 ```
 
 Now we create the volume for PostgreSQL data and the network we will use to access it. Note that docker volumes are much faster than volumes bound to host filesystem. You may need to increase the docker managed disk space in Docker Desktop Settings/Resources.
 
 ```bash
-$ docker volume create osm-test-db-vol
-$ docker network create osm-test-net
+docker volume create osm-test-db-vol
+docker network create osm-test-net
 ```
 
 Now we can run the database
 ```bash
-$ docker run \
+docker run \
   --network osm-test-net \
   --name osm-test-db \
   -v osm-test-db-vol:/var/lib/postgresql/data \
@@ -49,7 +49,7 @@ $ docker run \
 
 # verify the database is actually running...
 
-$ until docker exec -it osm-test-db pg_isready -U postgress
+until docker exec -it osm-test-db pg_isready -U postgress
 do
   echo "Waiting for osm-test-db"
   sleep 1
@@ -58,12 +58,12 @@ done
 
 Now let's create the volume for the `osm-admin` container and will run our first import.
 ```bash
-$ docker volume create osm-test-vol
-$ echo "" >  ./pg_restore.log
-$ echo "" >  ./pg_restore.error.log
-$ chmod go-rwx ./db/pgpass
+docker volume create osm-test-vol
+echo "" >  ./pg_restore.log
+echo "" >  ./pg_restore.error.log
+chmod go-rwx ./db/pgpass
 
-$ docker run --rm --name osm-admin -it \
+docker run --rm --name osm-admin -it \
   --network osm-test-net \
   -v ${PWD}/db/pgpass:/root/.pgpass \
   -v osm-test-vol:/var/lib/osm/ \
